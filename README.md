@@ -119,3 +119,4 @@ Detailed architecture and implementation details are available in the `docs/` di
 
 This project is for educational and hackathon purposes.
 # Hyperfast-DNS-Load-Balancer
+# Hyper-fast-DNS-Load-Balancer
