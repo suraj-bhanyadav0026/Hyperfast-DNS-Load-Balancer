@@ -194,8 +194,8 @@ func getLogs(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(lb.logs)
 }
 
-func corsMiddleware(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func cors(h http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
@@ -203,18 +203,30 @@ func corsMiddleware(next http.Handler) http.Handler {
 			w.WriteHeader(http.StatusOK)
 			return
 		}
-		next.ServeHTTP(w, r)
-	})
+		h(w, r)
+	}
+}
+
+func corsOptions(h http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "OPTIONS" {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		h(w, r)
+	}
 }
 
 func main() {
 	r := mux.NewRouter()
-	r.Use(corsMiddleware)
-	r.HandleFunc("/backends", addBackend).Methods("POST")
-	r.HandleFunc("/backends", getBackends).Methods("GET")
-	r.HandleFunc("/strategy", setStrategy).Methods("POST")
-	r.HandleFunc("/metrics", getMetrics).Methods("GET")
-	r.HandleFunc("/logs", getLogs).Methods("GET")
+	r.HandleFunc("/backends", corsOptions(addBackend)).Methods("POST", "OPTIONS")
+	r.HandleFunc("/backends", cors(getBackends)).Methods("GET")
+	r.HandleFunc("/strategy", corsOptions(setStrategy)).Methods("POST", "OPTIONS")
+	r.HandleFunc("/metrics", cors(getMetrics)).Methods("GET")
+	r.HandleFunc("/logs", cors(getLogs)).Methods("GET")
 
 	go lb.HealthCheck()
 

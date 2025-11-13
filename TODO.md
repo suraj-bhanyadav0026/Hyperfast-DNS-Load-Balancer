@@ -5,7 +5,6 @@
 - [x] Add /metrics endpoint (JSON with query count, backend selections)
 - [x] Add /logs endpoint (array of recent log entries)
 - [x] Add CORS middleware to allow frontend connections
-- [x] Update controller to log backend selections and health checks
 
 ## 2. Create Frontend Directory and Files
 - [ ] Create frontend/ directory
