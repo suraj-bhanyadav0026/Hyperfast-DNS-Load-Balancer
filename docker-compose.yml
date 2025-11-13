@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "5353:5353/udp"
+    volumes:
+      - ./backend/zones:/app/zones
+    networks:
+      - dns-net
+
+  controller:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.controller
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    networks:
+      - dns-net
+
+  ingress:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ingress
+    ports:
+      - "53:53/udp"
+      - "443:443"
+    depends_on:
+      - controller
+    networks:
+      - dns-net
+
+networks:
+  dns-net:
+    driver: bridge

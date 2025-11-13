@@ -1,0 +1,20 @@
+FROM golang:1.21-alpine AS builder
+
+WORKDIR /app
+
+COPY ingress/go.mod ingress/go.sum ./
+RUN go mod download
+
+COPY ingress/ ./
+RUN go build -o ingress ./cmd/ingress
+
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates
+WORKDIR /root/
+
+COPY --from=builder /app/ingress .
+
+EXPOSE 53/udp 443
+
+CMD ["./ingress"]

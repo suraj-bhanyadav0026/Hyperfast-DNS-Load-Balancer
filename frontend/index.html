@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperfast DNS Load Balancer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-server"></i> Hyperfast DNS Load Balancer
+            </span>
+            <span class="navbar-text">
+                <i class="fas fa-circle text-success"></i> System Online
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Backends Section -->
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-database"></i> Backends</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="backendsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Address</th>
+                                        <th>Port</th>
+                                        <th>Weight</th>
+                                        <th>Healthy</th>
+                                        <th>Latency</th>
+                                        <th>Last Seen</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="backendsBody">
+                                    <!-- Backends will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy and Add Backend -->
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="card-title mb-0"><i class="fas fa-cogs"></i> Load Balancing Strategy</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="strategySelect" class="form-label">Current Strategy:</label>
+                                    <select class="form-select" id="strategySelect">
+                                        <option value="round-robin">Round Robin</option>
+                                        <option value="weighted">Weighted</option>
+                                        <option value="latency">Latency</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" id="updateStrategyBtn">
+                                    <i class="fas fa-save"></i> Update Strategy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="card-title mb-0"><i class="fas fa-plus"></i> Add Backend</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="addBackendForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="backendId" class="form-label">ID</label>
+                                            <input type="text" class="form-control" id="backendId" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="backendAddress" class="form-label">Address</label>
+                                            <input type="text" class="form-control" id="backendAddress" value="127.0.0.1" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="backendPort" class="form-label">Port</label>
+                                            <input type="number" class="form-control" id="backendPort" value="5353" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="backendWeight" class="form-label">Weight</label>
+                                            <input type="number" class="form-control" id="backendWeight" value="1" required>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-plus"></i> Add Backend
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Metrics Chart -->
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-chart-bar"></i> Backend Usage Metrics</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="metricsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs -->
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-list"></i> System Logs</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="logsContainer" class="logs-container">
+                            <!-- Logs will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

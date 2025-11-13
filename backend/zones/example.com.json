@@ -1,0 +1,24 @@
+{
+  "example.com": {
+    "SOA": {
+      "ns": "ns1.example.com.",
+      "mbox": "admin.example.com.",
+      "serial": 2023100101,
+      "refresh": 3600,
+      "retry": 1800,
+      "expire": 604800,
+      "minttl": 86400
+    },
+    "NS": ["ns1.example.com.", "ns2.example.com."],
+    "A": {
+      "www": ["192.0.2.1", "192.0.2.2"],
+      "@": ["192.0.2.10"]
+    },
+    "AAAA": {
+      "www": ["2001:db8::1", "2001:db8::2"]
+    },
+    "CNAME": {
+      "api": "www.example.com."
+    }
+  }
+}
